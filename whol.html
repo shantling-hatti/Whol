@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Cloth Manufacturing | Wholesale & Retail Apparel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:  #9898ebdb
+        ; --accent: #f39c12; --light: #ecf0f1; --dark: #cacac2a3; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #3d54e8ee; overflow-x: hidden; }
+        
+        /* Header & Nav */
+        header { background: var(--primary); color: white; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: 700; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .cart-icon { position: relative; font-size: 1.5rem; cursor: pointer; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: var(--accent); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%), url('data:image/svg+xml;base64,...'); height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative; }
+        .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+        .btn { padding: 1rem 2rem; border: none; border-radius: 50px; font-weight: 500; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        
+        /* Sections */
+        .container { max-width: 1400px; margin: 0 auto; padding: 4rem 2rem; }
+        section { scroll-margin-top: 80px; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: var(--dark); }
+        
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+        .product-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .product-image { height: 250px; background: var(--light); position: relative; overflow: hidden; }
+        .product-image::before { content: attr(data-name); position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.7); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; }
+        .product-info { padding: 1.5rem; }
+        .price { font-size: 1.8rem; font-weight: 700; color: var(--accent); margin: 0.5rem 0; }
+        .bulk-price { font-size: 0.9rem; color: #7f8c8d; }
+        .add-cart { width: 100%; padding: 1rem; background: var(--accent); color: white; border: none; border-radius: 8px; font-weight: 500; cursor: pointer; transition: background 0.3s; }
+        .add-cart:hover { background: #e67e22; }
+        .low-stock { background: #e74c3c; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+        
+        /* Calculator */
+        .calculator-container { background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        .calc-group { margin-bottom: 1.5rem; }
+        .calc-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark); }
+        select, input { width: 100%; padding: 1rem; border: 2px solid #ecf0f1; border-radius: 12px; font-size: 1rem; transition: border-color 0.3s; }
+        select:focus, input:focus { outline: none; border-color: var(--accent); }
+        #calc-result { background: linear-gradient(135deg, var(--accent), #e67e22); color: white; padding: 2rem; border-radius: 12px; text-align: center; font-size: 2rem; font-weight: 700; margin-top: 2rem; }
+        .discount-tier { background: #2ecc71; color: white; padding: 0.5rem; border-radius: 6px; font-size: 0.9rem; margin-top: 1rem; }
+        
+        /* Cart Sidebar */
+        .cart-sidebar { position: fixed; right: -400px; top: 0; width: 400px; height: 100vh; background: white; box-shadow: -5px 0 20px rgba(0,0,0,0.1); transition: right 0.3s; z-index: 2000; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { padding: 2rem; border-bottom: 1px solid #ecf0f1; display: flex; justify-content: space-between; align-items: center; }
+        .cart-item { display: flex; gap: 1rem; padding: 1.5rem; border-bottom: 1px solid #ecf0f1; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        .remove-item { background: #e74c3c; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; }
+        
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { text-align: center; padding: 2rem; border-radius: 16px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .service-icon { font-size: 4rem; color: var(--accent); margin-bottom: 1rem; }
+        
+        /* Footer */
+        footer { background: var(--dark); color: rgb(249, 248, 248); padding: 4rem 2rem 2rem; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+
+        .slider{
+width:70%;          /* smaller width */
+max-width:600px;    /* limit max size */
+height:250px;       /* smaller height */
+margin:30px auto;
+overflow:hidden;
+border-radius:10px;
+}
+
+.slides{
+display:flex;
+transition:transform 0.5s ease;
+}
+
+.slide{
+width:100%;
+flex-shrink:0;
+object-fit:cover;
+}
+
+         .dark-mode {
+    background: #1a1a1a;
+    color: white;
+      }
+       .dark-mode .product-card {
+    background: #2c2c2c;
+       }
+        
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo" style="color: #000;">
+                <span class="icon"></span>SPEED</div>
+            <nav><ul>
+
+                <li id="authLinks"><a href="#" onclick="showLogin()">Login</a></li>
+
+                   <!-- USER DASHBOARD -->
+                    <li id="userDashboardMenu" class="hidden"><a href="#" onclick="showUserDashboard()"><i class="fas fa-user"></i> Dashboard</a></li>
+
+                    <!-- ADMIN DASHBOARD -->
+                    <li id="adminDashboardMenu" class="hidden"><a href="#" onclick="showAdminDashboard()"><i class="fas fa-chart-line"></i> Admin Panel</a></li>
+
+                    <!-- WHOLESALER DASHBOARD -->
+                    <li id="wholesalerDashboardMenu" class="hidden"><a href="#" onclick="showWholesalerDashboard()"><i class="fas fa-warehouse"></i> Wholesaler</a></li>
+                    <li><a href="#home" onclick="showSection('home')"><i class="fas fa-home"></i> Home</a></li>
+                    <li id="productsMenu" class="hidden"><a href="#products" onclick="showSection('products')"><i class="fas fa-tshirt"></i> Products</a></li>
+                    <li id="calculatorMenu" class="hidden"><a href="#calculator" onclick="showSection('calculator')"><i class="fas fa-calculator"></i> Bulk Calc</a></li>
+                    <li><a href="#services" onclick="showSection('services')"><i class="fas fa-cogs"></i> Services</a></li>
+                    <li><a href="#store" onclick="showSection('store')"><i class="fas fa-shopping-cart"></i> Speed Store</a></li>
+                    <button onclick="toggleDarkMode()" 
+                    style="margin-left:15px; padding:6px 12px; border-radius:20px; border:none; cursor:pointer;">🌙</button>
+                   
+                                
+               </ul>
+               </nav>
+               <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+               </div>
+               </div>
+               </header>
+
+              <!-- USER DASHBOARD -->
+               <section id="userDashboard" class="container hidden">
+              <h2>My Dashboard</h2>
+              <div id="userProfile" style="margin-bottom:30px;"></div>
+               <h3>My Orders</h3>
+              <div id="userOrders"></div>
+             </section>
+             <!-- ADMIN DASHBOARD -->
+              <section id="adminDashboard" class="container hidden">
+              <h2>Admin Dashboard</h2>
+              <div id="adminStats" style="margin-bottom:30px;"></div>
+              <h3>All Orders</h3>
+              <div id="adminOrders"></div>
+              <h3 style="margin-top:40px;">Registered Users</h3>
+              <div id="adminUsers"></div>
+              </section>
+              <!-- WHOLESALER DASHBOARD -->
+               <section id="wholesalerDashboard" class="container hidden">
+              <h2>Wholesaler Dashboard</h2>
+              <div id="wholesaleStats"></div>
+              <h3>Available Inventory</h3>
+              <table border="1" style="width:100%;margin-top:20px;">
+              <thead>
+              <tr><th>Product</th>
+              <th>Stock</th>
+              <th>Wholesale Price</th>
+              </tr>
+              </thead>
+               <tbody id="wholesaleInventory"></tbody>
+             </table>
+            </section>
+
+    
+    <!-- LOGIN SECTION -->
+<section id="loginSection" class="container hidden">
+    <h2>Login</h2>
+    <div style="max-width:400px;margin:auto;">
+        <input type="email" id="loginEmail" placeholder="Email" required><br><br>
+        <input type="password" id="loginPassword" placeholder="Password" required><br><br>
+        <button class="btn btn-primary" onclick="loginUser()">Login</button>
+        <p style="margin-top:1rem;">
+            Don't have account?
+            <a href="#" onclick="showSignup()">Signup</a>
+        </p>
+    </div>
+</section>
+
+<!-- SIGNUP SECTION -->
+<section id="signupSection" class="container hidden">
+    <h2>Create Account</h2>
+    <div style="max-width:400px;margin:auto;">
+        <input type="text" id="signupName" placeholder="Full Name" required><br><br>
+        <input type="email" id="signupEmail" placeholder="Email" required><br><br>
+        <input type="password" id="signupPassword" placeholder="Password" required><br><br>
+        <select id="signupRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+            <option value="wholesaler">Wholesaler</option>
+        </select><br><br>
+        <button class="btn btn-primary" onclick="signupUser()">Signup</button>
+        <button class="btn btn-primary" onclick="showLogin()">Back to Login</button>
+    </div>
+</section>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero fade-in">
+        <div class="hero-content">
+            <h1>Premium Manufacturing for Wholesale & Retail</h1>
+            <p>Shirts • T-Shirts • Hoodies • Pants • Premium Fabrics • Bulk Orders from 50+ Units</p>
+            <div class="hero-buttons">
+                <a href="#store" class="btn btn-primary" onclick="showSection('store')">Shop Speed Store</a>
+                <a href="#calculator" class="btn btn-secondary" onclick="showSection('calculator')">Get Bulk Quote</a>
+            </div>
+            <div class="slider">
+
+            <div class="slides">
+
+              <img src="images/shirts.png" class="slide">
+              <img src="images/tshirts.png" class="slide">
+              <img src="images/pants.png" class="slide">
+             <img src="images/sweaters.png" class="slide">
+
+               </div>
+
+             </div>
+            
+        </div>
+    </section>
+
+
+
+           <div style="display:flex; gap:10px; align-items:center;">
+    <input type="text" id="searchInput" placeholder="Search products..."
+        style="padding:8px 12px; border-radius:20px; border:none; outline:none;">    
+</div>
+
+    <!-- Products -->
+    <section id="products" class="container hidden">
+        <h2>Our Product Catalog</h2>
+        <div class="products-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Bulk Calculator -->
+    <section id="calculator" class="container hidden">
+        <h2>Bulk Order Calculator</h2>
+        <div class="calculator-container">
+            <div class="calc-group">
+                <label>Product</label>
+                <select id="bulkProduct">
+                    <option value="shirt:450:500:550">Cotton Shirt - Base ₹450</option>
+                    <option value="tshirt:350:400:450">Polo T-Shirt - Base ₹350</option>
+                    <option value="hoodie:900:1000:1100">Graphic Hoodie - Base ₹900</option>
+                    <option value="pants:700:800:900">Cargo Pants - Base ₹700</option>
+                    <option value="sweater:1100:1200:1300">Wool Sweater - Base ₹1100</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Quantity</label>
+                <input type="range" id="bulkQty" min="1" max="2000" value="100" oninput="updateQtyDisplay()">
+                <span id="qtyDisplay">100 units</span>
+            </div>
+            <div class="calc-group">
+                <label>Sizes Distribution</label>
+                <input type="range" id="sizeDist" min="0" max="100" value="50">
+                <span>50% S/M, 50% L/XL</span>
+            </div>
+            <button class="btn" style="width:100%; background:var(--accent); color:white; font-size:1.2rem; padding:1.5rem;" onclick="calculateBulkOrder()">
+                Generate Quote <i class="fas fa-download"></i>
+            </button>
+            <div id="calc-result"></div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="container hidden">
+        <h2>Manufacturing Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-print"></i></div>
+                <h3>Screen Printing</h3>
+                <p>DTG & traditional printing up to 12 colors. Perfect for bulk logos.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-cut"></i></div>
+                <h3>Custom Cutting</h3>
+                <p>Laser precision cutting for all fabrics. Zero waste patterns.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-shipping-fast"></i></div>
+                <h3>Fast Turnaround</h3>
+                <p>2-4 weeks for 10,000+ units. Worldwide shipping.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Speed Store -->
+    <section id="store" class="container hidden">
+        <h2>Speed Store - Retail Collection</h2>
+        <p style="text-align:center; max-width:800px; margin:0 auto 3rem; font-size:1.1rem; color:#666;">
+            Premium quality at factory-direct prices. Limited stock for individual buyers.
+        </p>
+        <div class="products-grid" id="storeProducts"></div>
+    </section>
+
+    <!--payment-->
+   <section id="payment-portal" class="container hidden">
+    <h2>Secure Payment</h2>
+    <div style="background:#fff; padding:2rem; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1); max-width:600px; margin:auto;">
+        <p><strong>Items:</strong> <span id="paymentItemCount">0</span></p>
+        <p><strong>Total:</strong> ₹<span id="paymentTotal">0</span></p>
+        <hr style="margin:1.5rem 0;">
+        <h3>Select Payment Method</h3>
+        <div class="payment-method" onclick="selectPayment(event,'upi')" style="padding:1rem; border:2px solid #ddd; border-radius:8px; margin-bottom:1rem; cursor:pointer;">
+            UPI
+        </div>
+        <div class="payment-method" onclick="selectPayment(event,'card')" style="padding:1rem; border:2px solid #ddd; border-radius:8px; margin-bottom:1rem; cursor:pointer;">
+            Credit / Debit Card
+        </div>
+        <div class="payment-method" onclick="selectPayment(event,'cod')" style="padding:1rem; border:2px solid #ddd; border-radius:8px; margin-bottom:1rem; cursor:pointer;">
+            Cash On Delivery
+        </div>
+        <button id="payNowBtn" class="btn btn-primary hidden" style="width:100%; margin-top:1rem;" onclick="processPayment()">
+            Pay Now
+        </button>
+    </div>
+</section>
+  
+ <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart (<span id="sidebarCartCount">0</span>)</h3>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor:pointer; font-size:1.5rem;"></i>
+        </div>
+        <div id="cartItems" style="padding:1rem;"></div>
+        <div style="padding:1.5rem; border-top:2px solid #ecf0f1;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;">
+                <span>Total:</span> <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn" style="width:100%; background:var(--accent)" onclick="showPaymentPortal()">Checkout</button>
+        </div>
+    </div> 
+
+
+    <footer style="background:#97bed3;color:white;padding:30px;text-align:center;margin-top:40px;">
+
+<h3>SpeedCloth</h3>
+
+<div style="margin-top:10px;">
+<a href="about.html" style="color:white;margin:15px;">About Us</a>
+<a href="feedback.html" style="color:white;margin:15px;">Feedback</a>
+<a href="contact.html" style="color:white;margin:15px;">Contact Us</a>
+</div>
+
+
+
+
+
+<h2 style="text-align:center;margin-top:30px;">Our Location</h2>
+
+<div class="map-container">
+
+<iframe 
+src="https://www.google.com/maps?q=Solapur,Maharashtra,India&output=embed"
+width="100%" 
+height="300" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+
+</div>
+<p style="margin-top:15px;">© 2026 SpeedCloth Manufacturing Portal</p>
+
+</footer>
+    <script>
+        // Comprehensive Product Catalog
+        const products = [
+            { id: 1, name: 'Classic Cotton Shirt', price: 450, stock: 250, category: 'shirts', img: 'shirts', sizes: ['S','M','L','XL'] },
+            { id: 2, name: 'Polo Performance T-Shirt', price: 350, stock: 500, category: 'tshirts', img: 'tshirts', sizes: ['S','M','L','XL'] },
+            { id: 3, name: 'Heavyweight Hoodie', price: 900, stock: 120, category: 'hoodies', img: 'hoodies', sizes: ['M','L','XL','XXL'] },
+            { id: 4, name: 'Cargo Work Pants', price: 700, stock: 180, category: 'pants', img: 'pants', sizes: ['30','32','34','36'] },
+            { id: 5, name: 'Merino Wool Sweater', price: 1100, stock: 80, category: 'sweaters', img: 'sweaters', sizes: ['S','M','L','XL'] },
+            { id: 6, name: 'Graphic Print T-Shirt', price: 400, stock: 300, category: 'print-tshirt', img: 'print-tshirt', sizes: ['S','M','L','XL'] },
+            { id: 7, name: 'Slim Fit Chinos', price: 650, stock: 150, category: 'fit-chinos', img: 'fit-chinos', sizes: ['30','32','34'] },
+            { id: 8, name: 'Fleece Sweatshirt', price: 750, stock: 200, category: 'fleece-sweaters', img: 'fleece-sweaters', sizes: ['M','L','XL'] }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('speedcloth_cart')) || [];
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            if (sectionId === 'products' || sectionId === 'store') renderProducts(sectionId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+       let wishlist = JSON.parse(localStorage.getItem('speedcloth_wishlist')) || [];
+        // // Render Products
+        function renderProducts(page = 'products') {
+            const container = document.getElementById(page === 'store' ? 'storeProducts' : 'productGrid');
+            const filtered = page === 'store' ? products.filter(p => p.stock > 0) : products;
+            container.innerHTML = filtered.map(p => `
+                <div class="product-card fade-in">
+                     <div class="product-image" data-name="${p.name}" style="background-image:url('images/${p.img}.png'); background-size:cover; background-position:center;"></div>
+                        <h3>${p.name}</h3>
+                        <div class="price"> ₹${p.price}</div>
+                        <div class="bulk-price">Bulk from 50 units: ₹${Math.round(p.price * 0.9)}</div>
+                        ${p.stock < 20 ? `<span class="low-stock">Low Stock: ${p.stock}</span>` : ''}
+                      <button class="add-cart" onclick="${page === 'store' ? `addToCart(${p.id})` : `wholesaleInquiry('${p.name}')`}">${page === 'store' ? `<i class="fas fa-cart-plus"></i> Add to Cart` : `<i class="fas fa-users"></i> Wholesale Inquiry`}
+                        </button>
+                        <div></button><button class="wishlist" onclick="addToWishlist(${p.id})" 
+                         style="background:none;border:none;font-size:18px;cursor:pointer;">
+                         ❤️
+                         </button></div>
+                    </div>
+                </div>
+            `).join('');}
+
+
+             function wholesaleInquiry(productName){
+
+let qty = prompt("Enter quantity required for wholesale:");
+
+if(!qty || qty <= 0){
+alert("Please enter valid quantity.");
+return;
+}
+
+let message = `Hello, I want wholesale enquiry for ${productName}. Quantity: ${qty}`;
+
+window.open(`https://wa.me/918767935452?text=${encodeURIComponent(message)}`);
+
+}
+
+
+              document.getElementById("searchInput").addEventListener("keyup", filterProducts);
+
+
+
+
+              function addToWishlist(id) {
+             if (!wishlist.includes(id)) {
+                wishlist.push(id);
+               localStorage.setItem("speedcloth_wishlist", JSON.stringify(wishlist));
+             alert("Added to Wishlist ❤️");
+            
+            } else {
+                alert("Already in Wishlist");
+             }}
+
+         function filterProducts() {
+          const searchValue = document.getElementById("searchInput").value.toLowerCase();
+         
+
+         const filtered = products.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(searchValue);
+          return matchesSearch ;
+          });
+
+          const container = document.getElementById('storeProducts');
+         container.innerHTML = filtered.map(p => `
+          <div class="product-card fade-in">
+            <div class="product-image" data-name="${p.name}"></div>
+            <div class="product-info">
+                <h3>${p.img}</h3>
+                <h3>${p.name}</h3>
+                <div class="price">₹${p.price}</div>
+                <button class="add-cart" onclick="addToCart(${p.id})">
+                    Add to Cart
+                </button>
+            </div>
+             </div>
+            `).join('');
+                     }
+          
+         function toggleDarkMode() {
+             document.body.classList.toggle("dark-mode");
+         localStorage.setItem("speedcloth_theme",
+           document.body.classList.contains("dark-mode") ? "dark" : "light");
+             }
+
+           document.addEventListener("DOMContentLoaded", () => {
+         if (localStorage.getItem("speedcloth_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+          }
+         });
+
+         let slideIndex = 0;
+
+function autoSlide(){
+
+const slides = document.querySelectorAll(".slide");
+
+slideIndex++;
+
+if(slideIndex >= slides.length){
+slideIndex = 0;
+}
+
+document.querySelector(".slides").style.transform =
+`translateX(-${slideIndex * 100}%)`;
+
+}
+
+setInterval(autoSlide,3000);
+        
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            localStorage.setItem('speedcloth_cart', JSON.stringify(cart));
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('sidebarCartCount').textContent = count;
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:3rem; color:#7f8c8d;">Your cart is empty</p>';
+                document.getElementById('cartTotal').textContent = '₹0';
+                return;
+            }
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div style="flex:1;">
+                        <div style="font-weight:500;">${item.name}</div>
+                        <div>₹${item.price} x ${item.quantity}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})" title="Remove">×</button>
+                </div>
+            `).join('');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `₹${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+         function checkout() {
+    if (!currentUser) {
+        alert("Login required to checkout");
+        showLogin();
+        return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    let orders = JSON.parse(localStorage.getItem("speedcloth_orders")) || [];
+
+    orders.push({
+        user: currentUser.email,
+        items: cart,
+        total,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("speedcloth_orders", JSON.stringify(orders));
+
+    alert("Order placed successfully!");
+    cart = [];
+    updateCart();
+}
+        // Bulk Calculator
+        function updateQtyDisplay() {
+            const qty = document.getElementById('bulkQty').value;
+            document.getElementById('qtyDisplay').textContent = qty + ' units';
+        }
+
+        function calculateBulkOrder() {
+            const [name, basePrice, tier2, tier3] = document.getElementById('bulkProduct').value.split(':');
+            const qty = parseInt(document.getElementById('bulkQty').value);
+            let pricePerUnit = parseFloat(basePrice);
+            
+            if (qty >= 500) pricePerUnit = parseFloat(tier3);
+            else if (qty >= 100) pricePerUnit = parseFloat(tier2);
+            else if (qty >= 50) pricePerUnit *= 0.95;
+            
+            const subtotal = pricePerUnit * qty;
+            const discount = qty >= 100 ? Math.round((parseFloat(basePrice) - pricePerUnit) * qty) : 0;
+            
+            document.getElementById('calc-result').innerHTML = `
+                <div>📋 <strong>Quote for ${qty.toLocaleString()} ${name}</strong></div>
+                <div style="font-size:1.2rem; margin:1rem 0;">₹${subtotal.toLocaleString()} Total</div>
+                ${discount > 0 ? `<div class="discount-tier">💰 Saved ₹${discount.toLocaleString()} (${((discount/subtotal)*100).toFixed(1)}%)</div>` : ''}
+                <div style="font-size:0.9rem; opacity:0.8; margin-top:1rem;">
+                    • Delivery: 2-4 weeks<br>
+                    • MOQ: ${qty >= 50 ? '✅ Met' : '⚠️ Contact us'}<br>
+                    • Free samples for 1000+ orders
+                </div>
+            `;
+        }
+
+        function bulkUpload() {
+            alert('📤 CSV Upload Feature:\n\nUpload your order file (ProductID,Quantity,Size):\n1. Download template\n2. Fill details\n3. Upload & Get Instant Quote\n\nComing in V2.0');
+        }
+        // === NEW PAYMENT PORTAL FUNCTIONS ===
+        function showPaymentPortal() {
+            if (cart.length === 0) {
+                alert('🛒 Add items to cart first!');
+                showSection('store');
+                return;
+            }
+            document.getElementById('paymentItemCount').textContent = cart.length;
+            document.getElementById('paymentTotal').textContent = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toLocaleString();
+            finalPaymentAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('payment-portal').classList.remove('hidden');
+            document.querySelectorAll('section').forEach(s => {
+                if (s.id !== 'payment-portal') s.classList.add('hidden');
+            });
+        }
+
+         function selectPayment(event, method) {
+    selectedPayment = method;
+
+    document.querySelectorAll('.payment-method')
+        .forEach(m => m.style.border = '2px solid #ddd');
+
+    event.currentTarget.style.border = '2px solid #27ae60';
+
+    const payBtn = document.getElementById('payNowBtn');
+    payBtn.classList.remove('hidden');
+    payBtn.innerHTML = `Pay Securely ₹${finalPaymentAmount.toLocaleString()}`;
+}
+
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value;
+            if (code === 'WHOLESALE25') {
+                finalPaymentAmount *= 0.95;
+                document.getElementById('finalAmount').textContent = `₹${finalPaymentAmount.toLocaleString()}`;
+                document.getElementById('payNowBtn').innerHTML = `<i class="fas fa-lock-open"></i> Pay Securely ₹${finalPaymentAmount.toLocaleString()} (5% OFF)`;
+                alert('✅ 5% Wholesale discount applied!');
+            } else {
+                alert('❌ Invalid coupon');
+            }
+        }
+
+            function processPayment() {
+            if (!selectedPayment) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            // Simulate payment processing
+            setTimeout(() => {
+
+    // ===== SAVE ORDER TO ADMIN REPORT SYSTEM =====
+    let orders = JSON.parse(localStorage.getItem("speedcloth_orders")) || [];
+
+    let orderData = {
+        orderId: "ORD-" + Date.now(),
+        date: new Date().toLocaleString(),
+        items: cart,
+        total: finalPaymentAmount,
+        profit: Math.round(finalPaymentAmount * 0.30) // 30% profit margin
+    };
+
+    orders.push(orderData);
+    localStorage.setItem("speedcloth_orders", JSON.stringify(orders));
+
+    // ===== SHOW SUCCESS UI =====
+    document.getElementById('payment-portal').innerHTML = `
+        <div style="text-align:center; padding:4rem;">
+            <i class="fas fa-check-circle" style="font-size:6rem; color:#27ae60;"></i>
+            <h2>Payment Successful!</h2>
+            <p>Order confirmed.</p>
+            <button onclick="downloadInvoice()">Download Invoice</button>
+        </div>
+    <br><br>
+
+        <br><br>
+
+        
+        <button 
+            onclick="showSection('store');" 
+            style="padding:1rem 2rem; background:#34495e; color:white; border:none; border-radius:8px; cursor:pointer;">
+            Continue Shopping
+        </button>
+    </div>
+
+` ;
+// ===== CLEAR CART AFTER ORDER =====
+    cart = [];
+    updateCart();
+}, 2000);
+        }
+        
+function downloadInvoice() {
+            const invoice = `
+Speed Cloth Manufacturing - Invoice #ORD-2025-1247
+Date: Dec 25, 2025 | GSTIN: 27ABCDE1234F1Z5
+
+Items: ${cart.length}
+Total: ₹${finalPaymentAmount.toLocaleString()}
+
+Thank you for your business!
+            `;
+            const blob = new Blob([invoice], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'speedcloth-invoice-1247.txt';
+            a.click();
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        // Initialize - Previous code unchanged
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+            showSection('home');
+        });
+
+
+       let currentUser = JSON.parse(localStorage.getItem("speedcloth_current_user")) || null;
+
+        function showLogin() {
+    showSection("loginSection");
+    }
+
+     function showSignup() {
+    showSection("signupSection");
+    }
+
+function signupUser(){
+const name = document.getElementById("signupName").value;
+const email = document.getElementById("signupEmail").value;
+const password = document.getElementById("signupPassword").value;
+const role = document.getElementById("signupRole").value;
+
+let users = JSON.parse(localStorage.getItem("speedcloth_users")) || [];
+
+// ADMIN RESTRICTION
+if(role === "admin" && !email.includes("speed")){
+alert("Admin email must contain 'speed'");
+return;
+}
+
+users.push({name,email,password,role});
+localStorage.setItem("speedcloth_users", JSON.stringify(users));
+
+alert("Signup successful");
+ showLogin();
+}
+
+function loginUser() {
+
+const email = document.getElementById("loginEmail").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = JSON.parse(localStorage.getItem("speedcloth_users")) || [];
+
+const user = users.find(u => u.email === email && u.password === password);
+
+if(!user){
+alert("Invalid login");
+return;
+}
+
+// admin restriction
+if(user.role === "admin" && !user.email.includes("speed")){
+alert("Only SPEED admin email allowed");
+return;
+}
+
+currentUser = user;
+localStorage.setItem("speedcloth_current_user", JSON.stringify(user));
+
+updateAuthUI();
+alert("Login successful");
+   showSection("home");
+}
+function logoutUser() {
+    localStorage.removeItem("speedcloth_current_user");
+    currentUser = null;
+    updateAuthUI();
+    showSection("home");
+}
+
+function updateAuthUI() {
+
+const authContainer = document.getElementById("authLinks");
+
+const userMenu = document.getElementById("userDashboardMenu");
+const adminMenu = document.getElementById("adminDashboardMenu");
+const wholesaleMenu = document.getElementById("wholesalerDashboardMenu");
+
+const productsMenu = document.getElementById("productsMenu");
+const calculatorMenu = document.getElementById("calculatorMenu");
+
+
+if (currentUser) {
+
+authContainer.innerHTML = `
+<a href="#">👤 ${currentUser.name} </a>
+<a href="#" onclick="logoutUser()">  Logout</a>
+`;
+
+userMenu.classList.add("hidden");
+adminMenu.classList.add("hidden");
+wholesaleMenu.classList.add("hidden");
+productsMenu.classList.add("hidden");
+calculatorMenu.classList.add("hidden");
+
+
+if (currentUser.role === "user") {
+userMenu.classList.remove("hidden");
+}
+
+if (currentUser.role === "admin") {
+adminMenu.classList.remove("hidden");
+}
+
+if (currentUser.role === "wholesaler") {
+wholesaleMenu.classList.remove("hidden");
+productsMenu.classList.remove("hidden");
+calculatorMenu.classList.remove("hidden");
+
+}
+
+} else {
+
+authContainer.innerHTML = `
+<a href="#" onclick="showLogin()">Login</a>
+`;
+
+userMenu.classList.add("hidden");
+adminMenu.classList.add("hidden");
+wholesaleMenu.classList.add("hidden");
+productsMenu.classList.add("hidden");
+calculatorMenu.classList.add("hidden");
+
+}
+}
+
+
+//   <!-- User Dashboard  function -->
+ function showUserDashboard(){
+
+if(!currentUser){
+alert("Please login first");
+showLogin();
+return;
+}
+
+showSection("userDashboard");
+
+document.getElementById("userProfile").innerHTML = `
+<p><strong>Name:</strong> ${currentUser.name}</p>
+<p><strong>Email:</strong> ${currentUser.email}</p>
+<p><strong>Role:</strong> ${currentUser.role}</p>
+`;
+
+let orders = JSON.parse(localStorage.getItem("speedcloth_orders")) || [];
+
+let userOrders = orders.filter(o => o.user === currentUser.email);
+
+if(userOrders.length === 0){
+document.getElementById("userOrders").innerHTML = "No orders yet";
+return;
+}
+
+document.getElementById("userOrders").innerHTML =
+userOrders.map(o => `
+<div style="border:1px solid #ddd;padding:15px;margin:10px 0;border-radius:10px;">
+<p><strong>Date:</strong> ${o.date}</p>
+<p><strong>Total:</strong> ₹${o.total}</p>
+<p><strong>Items:</strong> ${o.items.length}</p>
+</div>
+`).join("");
+
+}
+
+// <!-- admin dashboard function-->
+
+function showAdminDashboard(){
+
+if(!currentUser || currentUser.role !== "admin"){
+alert("Admin only");
+return;
+}
+
+showSection("adminDashboard");
+
+let users = JSON.parse(localStorage.getItem("speedcloth_users")) || [];
+let orders = JSON.parse(localStorage.getItem("speedcloth_orders")) || [];
+
+let revenue = orders.reduce((sum,o)=>sum+o.total,0);
+let totalProfit = orders.reduce((sum, o) => sum + o.profit, 0);
+
+document.getElementById("adminStats").innerHTML = `
+<p><strong>Total Users:</strong> ${users.length}</p>
+<p><strong>Total Orders:</strong> ${orders.length}</p>
+<p><strong>Total Revenue:</strong> ₹${revenue}</p>
+<p><strong>Total Profit:</strong> ₹${totalProfit}</p>
+`;
+
+document.getElementById("adminOrders").innerHTML =
+orders.map(o=>`
+<div style="border:1px solid #ddd;padding:15px;margin:10px 0;border-radius:10px;">
+<p><strong>User:</strong> ${o.user}</p>
+<p><strong>Date:</strong> ${o.date}</p>
+<p><strong>Total:</strong> ₹${o.total}</p>
+<p><strong>Items:</strong> ${o.items.length}</p>
+<p><strong>Status:</strong> ${o.status}</p>
+</div>
+`).join("");
+
+document.getElementById("adminUsers").innerHTML =
+users.map(u=>`
+<div style="border:1px solid #ddd;padding:10px;margin:5px;border-radius:8px;">
+${u.name} (${u.email}) - ${u.role}
+</div>
+`).join("");
+
+}
+ 
+// <!--wholesaler dashboard function -->
+
+function showWholesalerDashboard(){
+
+if(!currentUser || currentUser.role !== "wholesaler"){
+alert("Wholesaler access only");
+return;
+}
+
+showSection("wholesalerDashboard");
+
+document.getElementById("wholesaleInventory").innerHTML =
+products.map(p => `
+<tr>
+<td>${p.name}</td>
+<td>${p.stock}</td>
+<td>₹${Math.round(p.price * 0.85)}</td>
+</tr>
+`).join("");
+
+}
+// Initialize Auth
+document.addEventListener("DOMContentLoaded", () => {
+    updateAuthUI();
+});
+ </script>
+</body>
+</html>
